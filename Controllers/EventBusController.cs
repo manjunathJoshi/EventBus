@@ -20,10 +20,17 @@ namespace EventBus.Controllers
         }
 
         [HttpPost("subscribe-dynamic")]
-        public IActionResult SubscribeDynamic([FromBody] DynamicSubscriptionRequest request)
+        public async Task<IActionResult> SubscribeDynamic([FromBody] DynamicSubscriptionRequest request)
         {
-            var result = _dynamicSubscriptionService.SubscribeDynamic(request);
-            return Ok(result);
+            try
+            {
+                var result = await _dynamicSubscriptionService.SubscribeDynamicAsync(request);
+                return Ok(result);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
         }
 
         [HttpPost("publish")]

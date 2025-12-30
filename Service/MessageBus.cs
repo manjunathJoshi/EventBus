@@ -1,5 +1,6 @@
 ﻿using EventBus.Interface;
 using System.Collections.Concurrent;
+using System.Reflection;
 
 namespace EventBus.Service
 {
@@ -25,6 +26,7 @@ namespace EventBus.Service
                     try
                     {
                         await handler(data);
+                        Console.WriteLine(handler.GetMethodInfo().Name + "---------------->");
                     }
                     catch (Exception ex)
                     {
