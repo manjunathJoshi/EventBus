@@ -10,6 +10,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddSingleton<MessageBus>();
+builder.Services.AddScoped<DynamicSubscriptionService>();
 
 var app = builder.Build();
 
